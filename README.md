@@ -40,3 +40,11 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/mobile.py
 ```
+
+## 하루의 도구들
+
+[통합 홈](https://ssiissx.github.io/culture-apps/daily/)에서는 7개 앱을 한 아이콘으로 사용할 수 있습니다. 각 앱은 같은 GitHub Pages 도메인의 원래 경로에서 열립니다.
+
+- 순서 편집, 최근 앱 3개, 자동·밝게·어둡게 모드를 제공합니다. 쇼핑과 사진은 고유한 어두운 테마를 유지합니다.
+- 기존 아이콘과 저장 공간이 다르면 개별 앱에서 기록을 내보낸 뒤 통합 홈에서 가져오세요. 쇼핑은 구매 기록의 백업 메뉴에서 직접 가져옵니다.
+- 통합 홈 자산을 변경하면 daily/sw.js의 캐시 버전을 올리세요. 오프라인에서 사용할 앱은 먼저 온라인에서 열어 두세요. 외부 기사와 신청 링크는 인터넷이 필요합니다.

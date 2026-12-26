@@ -1,0 +1,35 @@
+:root{--surface:#fffefa;--border:#e3e3d9;--soft:#50655c;--ground:#f6f4ec;--text:#173d35}
+:root.dark{color-scheme:dark;--surface:#1c302c;--border:#344a45;--soft:#b2c8c0;--ground:#10221f;--text:#ecf5e9}
+body{background:var(--ground);color:var(--text)}
+main{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+header,.line,#bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding-bottom:10px}time{font-size:13px;margin-left:auto}
+button,summary{font:inherit;cursor:pointer;font-size:14px;font-weight:600;color:inherit;min-height:44px;border:0;border-radius:14px;background:transparent;padding:8px 11px}
+button:active,button:hover,#theme,#bring{background:var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
+button:disabled{opacity:.3}
+.cover h1{color:#143c35}
+.cover{margin-bottom:6px}
+h2{margin:0;font-size:18px}.line{margin:4px 0}
+nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+nav a{background:var(--surface);border-color:var(--border);min-width:0}
+nav a small{color:var(--soft)}
+nav a:first-child{background:#153f37;color:#fff}
+nav a:first-child small{color:#def1e8}
+nav a b{flex:none}
+#recent:not(:empty){padding:10px 0 5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+#recent button{font-size:13px;background:var(--surface);min-height:38px}
+nav.editing{grid-template-columns:1fr}
+.editing a{padding:10px;gap:8px}
+.editing a b,.editing small{display:none}
+.editing a span{flex:1}
+.editing button{font-size:19px;width:44px;background:#8882}
+details{margin-top:18px;color:var(--soft);font-size:14px;line-height:1.75;border-top:1px solid var(--border);padding-top:10px}
+summary{padding-left:0}
+#reader{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--ground)}
+[hidden]{display:none!important}
+#bar{padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));border-bottom:1px solid var(--border)}
+#bar button{width:62px;font-size:17px}#bar strong{font-size:15px}#reload{font-size:24px!important}
+#screen{flex:1;min-height:0;display:flex}
+iframe{width:100%;height:100%;border:none;display:block}
+@media(max-width:760px){nav{grid-template-columns:1fr}}
+#network{text-align:center;padding:5px;background:#f9dca8;color:#503716;font-size:13px}
