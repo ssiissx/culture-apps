@@ -26,3 +26,17 @@
 ## 글꼴
 
 제목 글꼴은 함렛(Hahmlet, SIL Open Font License 1.1)이에요. 원문은 `fonts/OFL-hahmlet.txt`에 있어요. 본문은 기기 글꼴을 써요.
+
+## 세 교양 앱의 제목과 주제 통합 검색
+
+첫 화면에서 제목·분류·주제를 검색하면 해당 글로 바로 이동합니다. 검색을 시작할 때 세 앱의 HTML에서 목차를 읽으므로 글을 수정해도 별도 색인 파일을 만들 필요가 없습니다.
+
+### 모바일 동작 확인
+
+저장소 루트에서 Python과 Chromium으로 실행합니다.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/mobile.py
+```

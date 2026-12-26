@@ -34,12 +34,21 @@ h1{margin:0;font-family:var(--display);font-size:40px;font-weight:800;line-heigh
 .app .row span:last-child{font-size:22px;line-height:1}
 .foot{margin:30px 0 0;font-size:15px;line-height:1.65;color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){.app{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.app:nth-child(2){animation-delay:70ms}.app:nth-child(3){animation-delay:140ms}@keyframes rise{from{opacity:0;transform:translateY(18px)}}}
+#find{width:100%;color:inherit;background:transparent;padding:14px 16px;border:1px solid var(--mute);border-radius:16px;font:inherit}
+#find::placeholder{color:var(--mute)}
+#results a{display:block;color:inherit;text-decoration:none;padding:16px 4px;border-bottom:1px solid var(--mute);line-height:1.5}
+#results small{display:block;color:var(--mute);margin-bottom:4px}
+#results{max-height:48vh;overflow:auto;margin-bottom:16px}
+#status:not(:empty){margin-top:12px;color:var(--ink2)}
 </style>
 </head>
 <body>
 <main>
 <h1>교양 앱</h1>
 <p class="lead">10분이면 한 장, 알고 나면 달리 보이는 이야기들.</p>
+<input type="search" id="find" aria-label="세 앱 통합 검색" placeholder="세 앱의 제목과 주제 검색">
+<div id="status" role="status"></div>
+<div id="results"></div>
 <nav class="apps">
 <a class="app" href="sangsik.html" style="--a:#efbfa9" data-app="sangsik"><div><h2>10분 상식</h2><p>궁금한 질문 하나, 이야기 한 편</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
 <a class="app" href="japan.html" style="--a:#f0c2c2" data-app="japan"><div><h2>알고 가면 보이는 일본</h2><p>역사와 사건, IP, 요즘 문화, 그리고 그늘까지</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
@@ -48,6 +57,53 @@ h1{margin:0;font-family:var(--display);font-size:40px;font-weight:800;line-heigh
 <p class="foot">사파리에서 공유 버튼 → '홈 화면에 추가'를 누르면 앱처럼 쓸 수 있고, 한 번 연 뒤에는 인터넷 없이도 열려요. 앱마다 따로 추가해도 돼요. 읽은 기록과 즐겨찾기는 이 기기에만 저장돼요.</p>
 </main>
 <script>
+// 처음 검색할 때만 각 앱의 실제 목차를 읽는다. 오프라인에서는 서비스 워커가 응답한다.
+const field = document.querySelector('#find');
+const results = document.querySelector('#results');
+const summary = document.querySelector('#status');
+async function chapters(app) {
+  const response = await fetch(app.href);
+  if (!response.ok) throw Error('목차를 불러오지 못했어요.');
+  const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const cards = doc.querySelectorAll('article.card[id]');
+  if (!cards.length) throw Error('빈 목차');
+  return Array.from(cards, card => ({
+    link: app.href + '#' + encodeURIComponent(card.id),
+    label: app.querySelector('h2').textContent + ' · ' + card.dataset.group,
+    title: card.querySelector('h2').textContent,
+    topic: card.dataset.topic
+  }));
+}
+let index;
+async function search() {
+  const query = field.value.trim().toLowerCase();
+  results.replaceChildren();
+  summary.textContent = '';
+  if (!query) return;
+  summary.textContent = '목차를 읽고 있어요…';
+  index ||= Promise.allSettled(Array.from(document.querySelectorAll('.app'), chapters));
+  const books = await index;
+  if (query !== field.value.trim().toLowerCase()) return;
+  const words = query.split(/\s+/);
+  const hits = books.flatMap(book => book.value || []).filter(card => {
+    const text = [card.title, card.label, card.topic].join(' ').toLowerCase();
+    return words.every(word => text.includes(word));
+  });
+  const missing = books.filter(book => book.status === 'rejected').length;
+  if (missing) index = null;
+  summary.textContent = `검색 결과 ${hits.length}장` + (missing ? ` · 앱 ${missing}개 연결 실패` : '');
+  results.replaceChildren(...hits.map(card => {
+    const link = document.createElement('a');
+    link.href = card.link;
+    const label = document.createElement('small');
+    label.textContent = card.label;
+    link.append(label, card.title);
+    return link;
+  }));
+  results.scrollTop = 0;
+}
+field.addEventListener('input', search);
+window.addEventListener('pageshow', search);
 // 앱마다 읽은 장 수를 보여 준다 (각 앱이 저장한 '<앱>:read'를 읽기만 한다)
 document.querySelectorAll('.app').forEach(function (a) {
   try { var n = (JSON.parse(localStorage.getItem(a.dataset.app + ':read') || '[]')).length; if (n) a.querySelector('.n').textContent = n + ' / 53장 읽음'; } catch (e) {}
