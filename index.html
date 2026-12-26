@@ -40,19 +40,43 @@ h1{margin:0;font-family:var(--display);font-size:40px;font-weight:800;line-heigh
 #results small{display:block;color:var(--mute);margin-bottom:4px}
 #results{max-height:48vh;overflow:auto;margin-bottom:16px}
 #status:not(:empty){margin-top:12px;color:var(--ink2)}
+
+main{padding-top:calc(28px + env(safe-area-inset-top))}
+h1{letter-spacing:-.06em}
+.lead{font-size:16px;margin-bottom:20px}
+#find{border-radius:10px;background:#8881}
+.app{isolation:isolate;position:relative;overflow:hidden;gap:16px;min-height:178px;border-radius:16px;padding:20px}
+.app h2{font-size:clamp(21px,5.8vw,29px);letter-spacing:-.045em}
+.app p{width:58%;font-size:14px;line-height:1.6;opacity:1;word-break:keep-all}
+.app .art{position:absolute;z-index:-1;right:0;bottom:0;width:42%;max-width:155px}
+.app .row{justify-content:flex-start;gap:14px}
+.app .row span:last-child{font-size:18px}
+.app:first-child .art{right:1%;bottom:6%}
+@media(max-width:360px){.app{padding:16px}.app p{font-size:13px}}
+
 </style>
 </head>
 <body>
 <main>
-<h1>교양 앱</h1>
+<h1>10분 교양</h1>
 <p class="lead">10분이면 한 장, 알고 나면 달리 보이는 이야기들.</p>
 <input type="search" id="find" aria-label="세 앱 통합 검색" placeholder="세 앱의 제목과 주제 검색">
 <div id="status" role="status"></div>
 <div id="results"></div>
 <nav class="apps">
-<a class="app" href="sangsik.html" style="--a:#efbfa9" data-app="sangsik"><div><h2>10분 상식</h2><p>궁금한 질문 하나, 이야기 한 편</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
-<a class="app" href="japan.html" style="--a:#f0c2c2" data-app="japan"><div><h2>알고 가면 보이는 일본</h2><p>역사와 사건, IP, 요즘 문화, 그리고 그늘까지</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
-<a class="app" href="korea.html" style="--a:#c3d4ec" data-app="korea"><div><h2>알고 보면 새로운 한국</h2><p>한국인도 몰랐던 역사와 사건, K-콘텐츠, 요즘 문화, 그리고 그늘까지</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
+<a class="app" href="sangsik.html" style="--a:#efbfa9" data-app="sangsik"><svg class="art" viewBox="0 0 160 130" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="86" cy="66" r="54" fill="#ffe2a7"/>
+<g transform="rotate(-20 80 65)" stroke="#553a35" stroke-width="2.5"><circle cx="80" cy="58" r="37" fill="#70a8ac"/><ellipse cx="80" cy="58" rx="16" ry="37"/><path d="M43 58h74M80 21v74M48 39q32 15 64 0M48 77q32-15 64 0M80 10a48 48 0 1 1 0 96"/></g>
+<path d="M94 100v16M72 118h44" stroke="#553a35" stroke-width="6" stroke-linecap="round"/>
+<path fill="#fff" d="M31 22l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM125 82l4 8 7 3-7 3-4 9-3-9-8-3 8-3z"/></svg><div><h2>10분 상식</h2><p>궁금한 질문 하나, 이야기 한 편</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
+<a class="app" href="japan.html" style="--a:#f0c2c2" data-app="japan"><svg class="art" viewBox="0 0 160 130" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="52" r="39" fill="#d64c39"/><path d="M0 100L44 66l30 13 27-12 59 35" fill="#895b70"/>
+<path d="M0 110Q40 84 61 40h17q32 48 82 71" fill="#344e6f"/><path d="M43 69l18-29h17l24 29-18-6 1 8-17-15-13 16 1-9Z" fill="#fff2dd"/>
+<path d="M0 104h160v26H0Z" fill="#577e8e"/><path d="M25 111h64m21 0h28M70 119h53" stroke="#ffe8be" stroke-width="3"/>
+<path d="M17 28h39m-25 7h13M113 74h47" stroke="#fff2dd" stroke-width="5" stroke-linecap="round"/></svg><div><h2>알고 가면 보이는 일본</h2><p>역사와 사건, IP, 요즘 문화, 그리고 그늘까지</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
+<a class="app" href="korea.html" style="--a:#c3d4ec" data-app="korea"><svg class="art" viewBox="0 0 160 130" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="86" cy="48" r="35" fill="#fff0c5"/><path d="M0 110L37 49l31 35 54-52 38 41v56H0" fill="#7898b5"/>
+<path d="M0 112l51-29 38 10 54-34 17 15v56H0" fill="#356963"/>
+<path d="M42 81h83v40H42Z" fill="#a34432"/><path d="M50 85h67v29H50Z" fill="#f4cf8c"/>
+<path d="M62 84v34m20-34v34m20-34v34" stroke="#a34432" stroke-width="6"/>
+<path d="M19 64q30 6 63-20 34 26 65 20l-19 17H38Z" fill="#23344b"/><path d="M23 69q63 13 120 0" stroke="#50b9a5" stroke-width="5"/><path d="M26 118h114v12H26Z" fill="#ede3c9"/></svg><div><h2>알고 보면 새로운 한국</h2><p>한국인도 몰랐던 역사와 사건, K-콘텐츠, 요즘 문화, 그리고 그늘까지</p></div><div class="row"><span class="n">53장</span><span aria-hidden="true">→</span></div></a>
 </nav>
 <p class="foot">사파리에서 공유 버튼 → '홈 화면에 추가'를 누르면 앱처럼 쓸 수 있고, 한 번 연 뒤에는 인터넷 없이도 열려요. 앱마다 따로 추가해도 돼요. 읽은 기록과 즐겨찾기는 이 기기에만 저장돼요.</p>
 </main>
